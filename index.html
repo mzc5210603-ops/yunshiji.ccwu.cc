@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALCBOX · 计算工具站</title>
+<meta name="description" content="进制、日期、百分比、折扣、BMI、数字转中文、文本反转、密码强度、IP 子网——九款纯前端计算工具。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%236b8ba8'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='monospace'>=</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-line"></div>
+    <span class="eyebrow">NINE CALCULATORS · ZERO DEPENDENCIES</span>
+    <h1>CALCBOX</h1>
+    <p>九款计算与转换工具，点开即用</p>
+  </header>
+
+  <div class="grid" id="grid">
+    <button class="card" data-tool="base"><span class="card-num">01</span><span class="card-icon">#</span><strong>进制转换</strong><small>二 / 八 / 十 / 十六进制</small></button>
+    <button class="card" data-tool="date"><span class="card-num">02</span><span class="card-icon">▦</span><strong>日期计算</strong><small>相隔天数 / 日期推算</small></button>
+    <button class="card" data-tool="percent"><span class="card-num">03</span><span class="card-icon">%</span><strong>百分比</strong><small>占比、增幅、反推</small></button>
+    <button class="card" data-tool="discount"><span class="card-num">04</span><span class="card-icon">¥</span><strong>折扣计算</strong><small>打折后价格与省额</small></button>
+    <button class="card" data-tool="bmi"><span class="card-num">05</span><span class="card-icon">◍</span><strong>BMI 计算</strong><small>体重指数与体型判定</small></button>
+    <button class="card" data-tool="cnnum"><span class="card-num">06</span><span class="card-icon">壹</span><strong>数字转中文</strong><small>人民币大写金额</small></button>
+    <button class="card" data-tool="reverse"><span class="card-num">07</span><span class="card-icon">⇄</span><strong>文本反转</strong><small>字符 / 单词倒序</small></button>
+    <button class="card" data-tool="pwd"><span class="card-num">08</span><span class="card-icon">✦</span><strong>密码强度</strong><small>实时评分与构成分析</small></button>
+    <button class="card" data-tool="ip"><span class="card-num">09</span><span class="card-icon">⌗</span><strong>IP 子网</strong><small>网段 / 掩码 / 地址数</small></button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-backdrop" id="backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head"><span class="sheet-idx" id="sheetIdx">01</span><h2 id="sheetTitle">工具</h2><button class="close" id="close">×</button></div>
+    <div class="sheet-body" id="sheetBody">
+
+      <!-- 进制 -->
+      <section class="tool" id="t-base">
+        <p class="hint">输入任一进制，其余自动换算</p>
+        <div class="field"><label>十进制</label><input type="text" id="bDec" value="255"></div>
+        <div class="field"><label>二进制</label><input type="text" id="bBin"></div>
+        <div class="field"><label>八进制</label><input type="text" id="bOct"></div>
+        <div class="field"><label>十六进制</label><input type="text" id="bHex"></div>
+      </section>
+
+      <!-- 日期 -->
+      <section class="tool" id="t-date">
+        <p class="hint">计算两个日期之间的天数，或从某日期推算</p>
+        <div class="row"><div class="field"><label>开始日期</label><input type="date" id="dStart"></div><div class="field"><label>结束日期</label><input type="date" id="dEnd"></div></div>
+        <div class="result-line" id="dDiff">—</div>
+        <div class="subhead">日期推算</div>
+        <div class="row"><div class="field"><label>基准日期</label><input type="date" id="dBase"></div><div class="field"><label>加减天数</label><input type="text" id="dDays" value="30"></div></div>
+        <div class="result-line" id="dAdd">—</div>
+      </section>
+
+      <!-- 百分比 -->
+      <section class="tool" id="t-percent">
+        <p class="hint">三种常见百分比场景</p>
+        <div class="subhead">A 占 B 的百分比</div>
+        <div class="row"><div class="field"><label>A</label><input type="text" id="pA" value="25"></div><div class="field"><label>B</label><input type="text" id="pB" value="200"></div></div>
+        <div class="result-line" id="pResult">—</div>
+        <div class="subhead">增长率 (原值 → 新值)</div>
+        <div class="row"><div class="field"><label>原值</label><input type="text" id="gOld" value="100"></div><div class="field"><label>新值</label><input type="text" id="gNew" value="125"></div></div>
+        <div class="result-line" id="gResult">—</div>
+        <div class="subhead">已知部分与百分比，求整体</div>
+        <div class="row"><div class="field"><label>部分值</label><input type="text" id="rPart" value="30"></div><div class="field"><label>百分比</label><input type="text" id="rPct" value="20"></div></div>
+        <div class="result-line" id="rResult">—</div>
+      </section>
+
+      <!-- 折扣 -->
+      <section class="tool" id="t-discount">
+        <p class="hint">输入原价与折扣，计算实付与节省</p>
+        <div class="row"><div class="field"><label>原价</label><input type="text" id="dcPrice" value="299"></div><div class="field"><label>折扣 (%)</label><input type="text" id="dcRate" value="85"></div></div>
+        <div class="result-line" id="dcResult">—</div>
+        <div class="subhead">满减示例：满 X 减 Y</div>
+        <div class="row"><div class="field"><label>满</label><input type="text" id="dcFull" value="300"></div><div class="field"><label>减</label><input type="text" id="dcCut" value="50"></div><div class="field"><label>订单额</label><input type="text" id="dcOrder" value="399"></div></div>
+        <div class="result-line" id="dcFullResult">—</div>
+      </section>
+
+      <!-- BMI -->
+      <section class="tool" id="t-bmi">
+        <p class="hint">体重 (kg) ÷ 身高 (m) 的平方</p>
+        <div class="row"><div class="field"><label>体重 kg</label><input type="text" id="bmiW" value="65"></div><div class="field"><label>身高 cm</label><input type="text" id="bmiH" value="170"></div></div>
+        <div class="result-line" id="bmiResult">—</div>
+        <div class="bmi-scale"><span>偏瘦</span><span>正常</span><span>超重</span><span>肥胖</span></div>
+      </section>
+
+      <!-- 数字转中文 -->
+      <section class="tool" id="t-cnnum">
+        <p class="hint">将金额转换为人民币大写</p>
+        <div class="field"><label>金额（元）</label><input type="text" id="cnInput" value="12345.67"></div>
+        <div class="result-line big" id="cnResult">—</div>
+      </section>
+
+      <!-- 文本反转 -->
+      <section class="tool" id="t-reverse">
+        <p class="hint">整串倒序 或 单词顺序倒序</p>
+        <div class="field"><label>输入</label><textarea id="rvInput" placeholder="Hello world example"></textarea></div>
+        <div class="btn-row"><button class="btn primary" id="rvChars">字符倒序</button><button class="btn" id="rvWords">单词倒序</button></div>
+        <div class="field"><label>结果</label><textarea id="rvOut" readonly></textarea></div>
+      </section>
+
+      <!-- 密码强度 -->
+      <section class="tool" id="t-pwd">
+        <p class="hint">基于长度与字符构成的简易评分</p>
+        <div class="field"><label>密码</label><input type="text" id="pwInput" placeholder="输入密码检测"></div>
+        <div class="pw-meter"><div class="pw-bar" id="pwBar"></div></div>
+        <div class="result-line" id="pwResult">—</div>
+        <div class="pw-details" id="pwDetails"></div>
+      </section>
+
+      <!-- IP 子网 -->
+      <section class="tool" id="t-ip">
+        <p class="hint">CIDR 格式，如 192.168.1.0/24</p>
+        <div class="field"><label>IP / 掩码</label><input type="text" id="ipInput" value="192.168.1.0/24" placeholder="192.168.1.0/24"></div>
+        <div class="result-line" id="ipResult">—</div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
